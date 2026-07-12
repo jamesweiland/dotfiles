@@ -10,8 +10,32 @@ config.window_decorations = "RESIZE"
 -- keep wayland on
 config.enable_wayland = false
 
--- change color scheme and font
-config.color_scheme = "Frontend Galaxy (Gogh)"
+-- sync color scheme with system (light vs dark)
+if wezterm.gui.get_appearance():find("Dark") then
+	config.color_scheme = "tokyonight_storm"
+else
+	config.color_scheme = "tokyonight_day"
+	-- the tab bar stays as wezterms default, which is dark
+	config.use_fancy_tab_bar = false
+	config.colors = {
+		tab_bar = {
+			background = "#f0ede8", -- match dayfox background
+			active_tab = {
+				bg_color = "#f0ede8",
+				fg_color = "#1d1d2e",
+			},
+			inactive_tab = {
+				bg_color = "#ddd8d0",
+				fg_color = "#6a6a8a",
+			},
+			new_tab = {
+				bg_color = "#ddd8d0",
+				fg_color = "#6a6a8a",
+			},
+		},
+	}
+end
+
 -- config.color_scheme = 'Tokyo Night Storm (Gogh)'
 -- config.color_scheme = 'tokyonight_night'
 config.font = wezterm.font("FiraCode Nerd Font")

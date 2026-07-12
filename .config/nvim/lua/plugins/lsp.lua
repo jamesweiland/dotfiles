@@ -68,8 +68,7 @@ return {
 	},
 	{
 		-- lspsaga: pretty ui for lsp stuff
-		"jamesweiland/lspsaga.nvim", -- track my branch that fixes deprecation warnings while it's not merged with main
-		branch = "fix/deprecated-diagnostics",
+		"nvimdev/lspsaga.nvim",
 		keys = {
 			{
 				"gd",

@@ -27,11 +27,13 @@ local function in_git_repo()
 end
 
 return {
+	-- make version control better
 	{
 		"tpope/vim-fugitive",
 		event = { "VimEnter", "BufReadPre", "BufNewFile", "User NetrwBrowse" },
 		cond = in_git_repo,
 	},
+	-- see modified lines in a file
 	{
 		"lewis6991/gitsigns.nvim",
 		event = { "BufReadPre", "BufNewFile" },
@@ -52,5 +54,9 @@ return {
 				end, "Remove hunk (visual)")
 			end,
 		},
+	},
+	-- git diffs
+	{
+		"sindrets/diffview.nvim",
 	},
 }
